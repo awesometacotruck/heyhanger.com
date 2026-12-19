@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#fbf1d6">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="44 56 648 456"><path d="M316 172C304 112 348 70 398 74C452 78 474 128 456 168C444 194 420 212 394 228L124 384C66 418 78 496 146 488C280 468 450 464 608 490C668 500 692 438 640 404L400 250" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -44,7 +44,13 @@
 <h1><span>Tomorrow’s</span> sorted.</h1>
 <div class="row">
 <p class="lead">Every evening, Hey Hanger picks tomorrow’s outfit from the clothes you already own.</p>
-<p class="soon">Coming soon</p>
+<form class="wait" action="https://formspree.io/f/xzegalgn" method="POST">
+<label for="email"><span class="soon">Coming soon.</span> Your email</label>
+<div class="ask"><input id="email" name="email" type="email" required autocomplete="email" aria-describedby="wait-note wait-said"><button type="submit">Join the waitlist</button></div>
+<input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="note" id="wait-note">We’ll email you when the beta opens and when Hey Hanger launches. Nothing else.</p>
+<p class="said" id="wait-said" role="status"></p>
+</form>
 </div>
 </div>
 </section>
@@ -99,6 +105,18 @@
 </footer>
 
 <script>
+// Waitlist: post without leaving the page; the plain form still works without this.
+const wait = document.querySelector('.wait'), waitSaid = document.getElementById('wait-said');
+wait.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const done = (text, bad) => { waitSaid.textContent = text; waitSaid.classList.toggle('bad', bad); };
+  try {
+    const r = await fetch(wait.action, { method: 'POST', body: new FormData(wait), headers: { Accept: 'application/json' } });
+    if (!r.ok) throw r;
+    wait.reset(); done('You’re on the list.', false);
+  } catch { done('That didn’t go through. Check the address and try again, or email support@heyhanger.com.', true); }
+});
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (q) => [...document.querySelectorAll(q)];
 
