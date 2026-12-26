@@ -28,7 +28,8 @@ p,li{color:var(--soft)}strong{color:var(--ink)}a{color:inherit}li{margin:6px 0}n
 <li><strong>Your area.</strong> If you allow location, your phone rounds it to about a kilometer before sending it. We save it as your home city for the weather. You can type a city instead.</li>
 <li><strong>Your calendar link,</strong> if you add one, and the events we read from it to plan outfits.</li>
 <li><strong>Bug reports.</strong> Your message, the screen you were on, your phone model and app version, and a screenshot if you attach one.</li>
-<li><strong>Usage stats.</strong> Which features you use and when (for example, that you finished the closet sweep or opened Your week), under a random ID. Never your photos, your pieces or what you write.</li>
+<li><strong>Your plan,</strong> if you buy one: Apple's number for the subscription, which plan it is, when it started, renews or ends, and whether it was refunded. Never your card or your Apple Account.</li>
+<li><strong>Usage stats.</strong> Which features you use and when (for example, that you finished the closet sweep, opened Your week or started a plan), under a random ID. Never your photos, your pieces or what you write.</li>
 <li><strong>Session recordings, in test builds only.</strong> If you turn on Record my sessions in a TestFlight build, pictures of the app's screens as you use it and where you tap, under the same random ID. Every photo, the camera and all text are blacked out on your phone before anything is sent. The App Store version never records. PostHog deletes recordings after 30 days.</li>
 <li><strong>Basic records.</strong> When you opened the app recently, a key that shows requests come from the real app, and how much AI each account uses.</li>
 </ul>
@@ -38,7 +39,7 @@ p,li{color:var(--soft)}strong{color:var(--ink)}a{color:inherit}li{margin:6px 0}n
 <li><strong>Anthropic (Claude)</strong> receives your photos, the details of your pieces and what you write, to name pieces, style looks, rate outfits and answer you.</li>
 <li><strong>Google (Gemini)</strong> receives clothing photos, to make clean product pictures.</li>
 <li><strong>Open-Meteo</strong> receives the place you're dressing for, to return the weather. It isn't told who you are.</li>
-<li><strong>Apple</strong> handles Sign in with Apple and checks that requests come from the real app.</li>
+<li><strong>Apple</strong> handles Sign in with Apple, sells and bills the plans, and checks that requests come from the real app.</li>
 <li><strong>Loops</strong> receives your email address and first name, to send the welcome email, the getting-started tips if you turn them on, and one check-in if you stop using the app for a week. It is told when you sign up and when you go quiet, nothing else.</li>
 <li><strong>PostHog</strong> receives those usage stats, and session recordings if you turn them on, to count them for us. It gets the random ID and the feature's name, not your name, email, photos or location.</li>
 <li><strong>Anthropic web search.</strong> For Option B, Find it and the questions you ask in Should I buy this, Claude searches the web for us with the place or season you're planning, the description of a suggested piece, or what you ask about a piece: its brand, price or store. It isn't sent your name, email or photos.</li>
@@ -54,7 +55,8 @@ p,li{color:var(--soft)}strong{color:var(--ink)}a{color:inherit}li{margin:6px 0}n
 <h2>How long we keep it</h2>
 <ul>
 <li>Your information stays until you delete it or your account.</li>
-<li>Guest accounts are deleted, with their photos, after 30 days without use.</li>
+<li>Guest accounts are deleted, with their photos, after 30 days without use, unless they have a plan.</li>
+<li>If you delete your account, we keep the record of your plan, and how much AI it used, without your name, email or anything else about you, so that the plan can be restored and isn't started twice.</li>
 <li>Deleted information, including photos, can stay in our backups until newer backups replace them.</li>
 </ul>
 
@@ -62,7 +64,7 @@ p,li{color:var(--soft)}strong{color:var(--ink)}a{color:inherit}li{margin:6px 0}n
 <ul>
 <li><strong>Get a copy:</strong> Settings, then Download my data.</li>
 <li><strong>Correct or forget:</strong> edit any piece, or the facts under What Hey Hanger knows.</li>
-<li><strong>Delete everything:</strong> Settings, then Delete account. This removes your account and photos, and disconnects Sign in with Apple.</li>
+<li><strong>Delete everything:</strong> Settings, then Delete account. This removes your account and photos, and disconnects Sign in with Apple. It doesn't cancel a plan: do that with Apple.</li>
 <li><strong>Emails:</strong> turn off Getting-started tips by email in Settings, or use the unsubscribe link in any email. Deleting your account removes you from Loops too.</li>
 <li><strong>Usage stats:</strong> Settings, then turn off Share usage stats.</li>
 <li><strong>Session recordings:</strong> Settings, then turn off Record my sessions.</li>
@@ -86,7 +88,7 @@ p,li{color:var(--soft)}strong{color:var(--ink)}a{color:inherit}li{margin:6px 0}n
 
 <h2>Changes</h2>
 <p>If this policy changes in a way that matters, we'll say so in the app before it takes effect.</p>
-<nav><a href="support.html">Support</a></nav>
+<nav><a href="terms.html">Terms of service</a> · <a href="support.html">Support</a></nav>
 </main>
 </body>
 </html>
